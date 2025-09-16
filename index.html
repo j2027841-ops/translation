@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مترجم برو - ترجمة فورية</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1><i class="fas fa-language"></i> مترجم برو</h1>
+                <button class="settings-btn" onclick="toggleSettings()">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="language-switcher">
+                <div class="lang-btn" id="sourceLang" onclick="switchLanguages()">
+                    <span>العربية</span>
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <div class="lang-btn" id="targetLang">
+                    <span>English</span>
+                </div>
+            </div>
+
+            <div class="translation-container">
+                <div class="input-section">
+                    <textarea 
+                        id="sourceText" 
+                        placeholder="أكتب النص هنا..."
+                        rows="4"
+                        maxlength="5000"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button class="action-btn" onclick="clearText()">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button class="action-btn" onclick="pasteText()">
+                            <i class="fas fa-paste"></i>
+                        </button>
+                        <button class="action-btn" onclick="speakSource()">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="translate-btn" onclick="translateText()">
+                    <i class="fas fa-language"></i>
+                    <span>ترجم</span>
+                </button>
+
+                <div class="output-section">
+                    <div id="targetText" class="output-text">
+                        <p class="placeholder">الترجمة ستظهر هنا...</p>
+                    </div>
+                    <div class="output-actions">
+                        <button class="action-btn" onclick="copyTranslation()">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <button class="action-btn" onclick="speakTarget()">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <button class="action-btn" onclick="shareTranslation()">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <h3>السجل الأخير</h3>
+                <div id="historyList" class="history-list"></div>
+            </div>
+        </main>
+
+        <div id="settingsModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="toggleSettings()">&times;</span>
+                <h2>الإعدادات</h2>
+                <div class="setting-item">
+                    <label>الوضع المظلم</label>
+                    <label class="switch">
+                        <input type="checkbox" id="darkMode" onchange="toggleDarkMode()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>الترجمة التلقائية</label>
+                    <label class="switch">
+                        <input type="checkbox" id="autoTranslate" onchange="toggleAutoTranslate()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>حفظ السجل</label>
+                    <label class="switch">
+                        <input type="checkbox" id="saveHistory" checked onchange="toggleSaveHistory()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.6.0/axios.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
